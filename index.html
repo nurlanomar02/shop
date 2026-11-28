@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Магазин</title>
+<meta name="description" content="Интернет-магазин: заказ в WhatsApp, оплата Kaspi">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --text:#111827; --muted:#6b7280; --line:#e5e7eb;
+  --accent:#0f766e; --accent-2:#14b8a6; --accent-soft:#ccfbf1; --red:#dc2626; --wa:#25d366;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.05); --r:16px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b0f14; --card:#151b23; --text:#e5e7eb; --muted:#9ca3af; --line:#273140;
+  --accent:#2dd4bf; --accent-2:#5eead4; --accent-soft:#134e4a; --shadow:none;
+}}
+:root[data-theme="dark"]{
+  --bg:#0b0f14; --card:#151b23; --text:#e5e7eb; --muted:#9ca3af; --line:#273140;
+  --accent:#2dd4bf; --accent-2:#5eead4; --accent-soft:#134e4a; --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+/* Шапка */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;min-width:0}
+.logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;flex:none}
+.sp{flex:1}
+.iconbtn{position:relative;border:1px solid var(--line);background:var(--card);border-radius:12px;height:40px;min-width:40px;padding:0 12px;display:flex;align-items:center;gap:8px}
+.badge{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:999px;font-size:11px;font-weight:700;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.badge[hidden]{display:none}
+
+/* Баннер */
+.hero{margin:16px 0;border-radius:var(--r);padding:22px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
+.hero h1{margin:0 0 4px;font-size:clamp(20px,4vw,28px)}
+.hero p{margin:0;opacity:.92}
+
+/* Поиск и фильтры */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;height:44px}
+.search input{border:0;outline:0;background:transparent;flex:1;min-width:0;height:100%}
+select{background:var(--card);border:1px solid var(--line);border-radius:12px;height:44px;padding:0 10px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip.on{color:#042f2e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.on{color:#042f2e}}
+
+/* Карточки */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:40px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.pic{position:relative;aspect-ratio:1/1;background:var(--accent-soft);display:grid;place-items:center;font-size:64px;border:0;padding:0;width:100%}
+.pic img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:8px;left:8px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--red);color:#fff}
+.tag.hit{background:#f59e0b;left:auto;right:8px}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.name{font-weight:600;line-height:1.25;min-height:2.5em}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font-size:17px}
+.price s{color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:12px;background:var(--accent);color:#fff;height:40px;font-weight:600;padding:0 14px}
+:root[data-theme="dark"] .btn{color:#042f2e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#042f2e}}
+.btn:disabled{background:var(--line);color:var(--muted)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.wa{background:var(--wa);color:#fff;height:48px;font-size:16px;width:100%}
+.mt{margin-top:auto}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+
+/* Окна */
+.back{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:.2s}
+.back.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:50;background:var(--card);transition:transform .25s ease;display:flex;flex-direction:column;max-height:100%}
+.drawer{top:0;right:0;bottom:0;width:min(420px,100%);transform:translateX(100%)}
+.drawer.on{transform:none}
+.modal{left:0;right:0;bottom:0;max-height:92vh;border-radius:20px 20px 0 0;transform:translateY(105%)}
+.modal.on{transform:none}
+@media(min-width:700px){.modal{left:50%;right:auto;bottom:auto;top:50%;width:640px;border-radius:20px;transform:translate(-50%,-40%);opacity:0;pointer-events:none}.modal.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
+.sh-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sh-head h2{margin:0;font-size:18px}
+.x{border:0;background:transparent;font-size:24px;width:40px;height:40px;border-radius:10px}
+.sh-body{padding:16px;overflow:auto;flex:1}
+.sh-foot{padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+
+.pm{display:grid;gap:16px}
+@media(min-width:700px){.pm{grid-template-columns:1fr 1fr}}
+.pm .pic{border-radius:var(--r);font-size:110px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;height:40px;padding:0 12px}
+.opt.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;font-weight:700}
+.muted{color:var(--muted)}
+
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .th{width:56px;height:56px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:28px;overflow:hidden}
+.line .th img{width:100%;height:100%;object-fit:cover}
+.qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.del{border:0;background:transparent;color:var(--muted);font-size:13px;text-decoration:underline;padding:0}
+.sum{display:flex;justify-content:space-between}
+.sum.total{font-size:18px;font-weight:700}
+
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-size:13px;color:var(--muted)}
+.field input,.field textarea{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;outline:0;width:100%}
+.field input:focus,.field textarea:focus{border-color:var(--accent)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px}
+.seg button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;font-weight:600}
+.note{background:var(--accent-soft);border-radius:12px;padding:12px;font-size:14px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#111827;color:#fff;padding:12px 18px;border-radius:12px;z-index:60;transition:.25s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <div class="logo"><i>🛍️</i><span id="shopName"></span></div>
+    <div class="sp"></div>
+    <button class="iconbtn" id="themeBtn" aria-label="Тема">🌓</button>
+    <button class="iconbtn" id="cartBtn" aria-label="Корзина">🛒 <span id="cartSum">0 ₸</span><span class="badge" id="cartCount" hidden>0</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 id="heroTitle"></h1>
+    <p id="heroText"></p>
+  </section>
+
+  <div class="tools">
+    <div class="search">🔍<input id="q" type="search" placeholder="Поиск товара…" autocomplete="off"></div>
+    <select id="sort" aria-label="Сортировка">
+      <option value="pop">Популярные</option>
+      <option value="cheap">Сначала дешёвые</option>
+      <option value="exp">Сначала дорогие</option>
+      <option value="sale">Со скидкой</option>
+    </select>
+  </div>
+  <nav class="cats" id="cats"></nav>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="wrap" id="foot"></div>
+</footer>
+
+<div class="back" id="back"></div>
+
+<!-- Карточка товара -->
+<div class="sheet modal" id="pModal" role="dialog" aria-modal="true">
+  <div class="sh-head"><h2 id="pTitle"></h2><button class="x" data-close>×</button></div>
+  <div class="sh-body" id="pBody"></div>
+</div>
+
+<!-- Корзина / оформление -->
+<div class="sheet drawer" id="cart" role="dialog" aria-modal="true">
+  <div class="sh-head"><h2 id="cartTitle">Корзина</h2><button class="x" data-close>×</button></div>
+  <div class="sh-body" id="cartBody"></div>
+  <div class="sh-foot" id="cartFoot"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="products.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const money = n => n.toLocaleString("ru-RU").replace(/,/g," ") + " " + SHOP.currency;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+let cat = "all", query = "", sort = "pop";
+let cart = store.get("cart", []);           // [{id, opt, qty}]
+let form = store.get("form", {name:"", phone:"", address:"", comment:"", delivery:"del"});
+let step = "cart";
+
+/* Тема */
+const savedTheme = store.get("theme", null);
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+$("#themeBtn").onclick = () => {
+  const dark = document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  const t = dark ? "light" : "dark";
+  document.documentElement.dataset.theme = t; store.set("theme", t);
+};
+
+/* Шапка и подвал */
+document.title = SHOP.name;
+$("#shopName").textContent = SHOP.name;
+$("#heroTitle").textContent = SHOP.name;
+$("#heroText").textContent = SHOP.slogan + ". Заказ в WhatsApp, оплата Kaspi.";
+$("#foot").innerHTML = `<b>${esc(SHOP.name)}</b><br>Заказ: WhatsApp <a href="https://wa.me/${SHOP.whatsapp}">+${SHOP.whatsapp}</a><br>
+  Оплата: перевод Kaspi ${esc(SHOP.kaspi)}<br>Доставка ${money(SHOP.deliveryPrice)}, бесплатно от ${money(SHOP.freeDeliveryFrom)}`;
+
+/* Категории */
+function renderCats(){
+  const all = [{id:"all", name:"Все", icon:"✨"}, ...CATEGORIES];
+  $("#cats").innerHTML = all.map(c =>
+    `<button class="chip ${c.id===cat?"on":""}" data-cat="${c.id}">${c.icon} ${esc(c.name)}</button>`).join("");
+}
+$("#cats").onclick = e => { const b = e.target.closest("[data-cat]"); if(!b) return; cat = b.dataset.cat; renderCats(); renderGrid(); };
+$("#q").oninput = e => { query = e.target.value.trim().toLowerCase(); renderGrid(); };
+$("#sort").onchange = e => { sort = e.target.value; renderGrid(); };
+
+const pic = p => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : (p.emoji || "📦");
+const disc = p => p.oldPrice && p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+
+/* Каталог */
+function renderGrid(){
+  let list = PRODUCTS.filter(p =>
+    (cat === "all" || p.cat === cat) &&
+    (!query || (p.name + " " + (p.desc||"")).toLowerCase().includes(query)));
+  if (sort === "cheap") list.sort((a,b) => a.price - b.price);
+  if (sort === "exp") list.sort((a,b) => b.price - a.price);
+  if (sort === "sale") list = list.filter(disc).sort((a,b) => disc(b) - disc(a));
+  if (sort === "pop") list.sort((a,b) => (b.hit?1:0) - (a.hit?1:0));
+  list.sort((a,b) => (a.stock===false) - (b.stock===false));
+
+  $("#grid").innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      <button class="pic" data-open="${p.id}" aria-label="${esc(p.name)}">${pic(p)}
+        ${disc(p) ? `<span class="tag">−${disc(p)}%</span>` : ""}
+        ${p.hit ? `<span class="tag hit">Хит</span>` : ""}
+      </button>
+      <div class="body">
+        <div class="name">${esc(p.name)}</div>
+        <div class="price"><b>${money(p.price)}</b>${p.oldPrice ? `<s>${money(p.oldPrice)}</s>` : ""}</div>
+        <button class="btn mt" data-${p.sizes ? "open" : "add"}="${p.id}" ${p.stock===false?"disabled":""}>
+          ${p.stock===false ? "Нет в наличии" : p.sizes ? "Выбрать" : "В корзину"}</button>
+      </div>
+    </article>`).join("") : `<div class="empty" style="grid-column:1/-1">Ничего не найдено</div>`;
+}
+$("#grid").onclick = e => {
+  const o = e.target.closest("[data-open]"); if (o) return openProduct(+o.dataset.open);
+  const a = e.target.closest("[data-add]"); if (a) addToCart(+a.dataset.add, null, 1);
+};
+
+/* Окно товара */
+function openProduct(id){
+  const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+  let opt = p.sizes ? null : "", qty = 1;
+  $("#pTitle").textContent = p.name;
+  const draw = () => {
+    $("#pBody").innerHTML = `
+      <div class="pm">
+        <div class="pic">${pic(p)}${disc(p) ? `<span class="tag">−${disc(p)}%</span>` : ""}</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="price"><b style="font-size:24px">${money(p.price)}</b>${p.oldPrice ? `<s>${money(p.oldPrice)}</s>` : ""}</div>
+          <div class="muted">${esc(p.desc || "")}</div>
+          ${p.sizes ? `<div><div style="margin-bottom:6px;font-weight:600">Вариант</div>
+            <div class="opts">${p.sizes.map(s => `<button class="opt ${s===opt?"on":""}" data-opt="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>` : ""}
+          <div class="qty"><button data-q="-1">−</button><b style="min-width:24px;text-align:center">${qty}</b><button data-q="1">+</button></div>
+          <button class="btn" id="pAdd" ${p.stock===false?"disabled":""}>${p.stock===false ? "Нет в наличии" : "В корзину · " + money(p.price*qty)}</button>
+        </div>
+      </div>`;
+  };
+  draw();
+  $("#pBody").onclick = e => {
+    const o = e.target.closest("[data-opt]"); if (o){ opt = o.dataset.opt; draw(); return; }
+    const q = e.target.closest("[data-q]"); if (q){ qty = Math.max(1, qty + +q.dataset.q); draw(); return; }
+    if (e.target.id === "pAdd"){
+      if (opt === null) return toast("Выберите вариант");
+      addToCart(p.id, opt, qty); close();
+    }
+  };
+  show("#pModal");
+}
+
+/* Корзина */
+const findP = id => PRODUCTS.find(p => p.id === id);
+const validCart = () => cart.filter(i => findP(i.id));
+function totals(){
+  const items = validCart().reduce((s,i) => s + findP(i.id).price * i.qty, 0);
+  const deliv = form.delivery === "del" && items > 0 && items < SHOP.freeDeliveryFrom ? SHOP.deliveryPrice : 0;
+  return {items, deliv, all: items + deliv, count: validCart().reduce((s,i) => s + i.qty, 0)};
+}
+function saveCart(){ store.set("cart", cart); updateBadge(); }
+function updateBadge(){
+  const t = totals();
+  $("#cartSum").textContent = money(t.items);
+  $("#cartCount").textContent = t.count; $("#cartCount").hidden = !t.count;
+}
+function addToCart(id, opt, qty){
+  const ex = cart.find(i => i.id === id && (i.opt||"") === (opt||""));
+  if (ex) ex.qty += qty; else cart.push({id, opt: opt || "", qty});
+  saveCart(); toast("Добавлено в корзину ✓");
+}
+
+function renderCart(){
+  const t = totals(), items = validCart();
+  if (step === "cart"){
+    $("#cartTitle").textContent = "Корзина";
+    $("#cartBody").innerHTML = items.length ? items.map((i, n) => { const p = findP(i.id); return `
+      <div class="line">
+        <div class="th">${pic(p)}</div>
+        <div><div style="font-weight:600">${esc(p.name)}</div>
+          ${i.opt ? `<div class="muted" style="font-size:13px">${esc(i.opt)}</div>` : ""}
+          <div class="qty"><button data-cq="${n}" data-d="-1">−</button><b>${i.qty}</b><button data-cq="${n}" data-d="1">+</button>
+          <button class="del" data-del="${n}" style="margin-left:8px">удалить</button></div></div>
+        <b>${money(p.price * i.qty)}</b>
+      </div>`; }).join("") : `<div class="empty">Корзина пуста 🛒</div>`;
+    $("#cartFoot").innerHTML = items.length ? `
+      <div class="sum"><span>Товары</span><b>${money(t.items)}</b></div>
+      ${t.items < SHOP.freeDeliveryFrom ? `<div class="muted" style="font-size:13px">До бесплатной доставки: ${money(SHOP.freeDeliveryFrom - t.items)}</div>` : `<div style="color:var(--accent);font-size:13px">Бесплатная доставка ✓</div>`}
+      <button class="btn" style="height:48px" id="toCheckout">Оформить заказ</button>` : `<button class="btn ghost" data-close>К покупкам</button>`;
+  } else {
+    $("#cartTitle").textContent = "Оформление";
+    $("#cartBody").innerHTML = `
+      <div class="field"><label>Имя *</label><input id="fName" value="${esc(form.name)}" autocomplete="name"></div>
+      <div class="field"><label>Телефон *</label><input id="fPhone" type="tel" value="${esc(form.phone)}" placeholder="+7 7__ ___ __ __" autocomplete="tel"></div>
+      <div class="seg"><button data-dl="del" class="${form.delivery==="del"?"on":""}">🚚 Доставка</button><button data-dl="pick" class="${form.delivery==="pick"?"on":""}">🏬 Самовывоз</button></div>
+      ${form.delivery === "del" ? `<div class="field"><label>Адрес доставки *</label><input id="fAddr" value="${esc(form.address)}" autocomplete="street-address"></div>` : ""}
+      <div class="field"><label>Комментарий</label><textarea id="fCom" rows="2">${esc(form.comment)}</textarea></div>
+      <div class="note">💳 Оплата: перевод <b>Kaspi</b> на номер <b>${esc(SHOP.kaspi)}</b> после подтверждения заказа продавцом.</div>`;
+    $("#cartFoot").innerHTML = `
+      <div class="sum"><span>Товары</span><span>${money(t.items)}</span></div>
+      <div class="sum"><span>Доставка</span><span>${t.deliv ? money(t.deliv) : "бесплатно"}</span></div>
+      <div class="sum total"><span>Итого</span><span>${money(t.all)}</span></div>
+      <button class="btn wa" id="sendWa">Отправить заказ в WhatsApp</button>
+      <button class="btn ghost" id="backCart">← Назад в корзину</button>`;
+    ["fName:name","fPhone:phone","fAddr:address","fCom:comment"].forEach(x => {
+      const [el, key] = x.split(":"); const node = document.getElementById(el);
+      if (node) node.oninput = () => { form[key] = node.value; store.set("form", form); };
+    });
+  }
+}
+$("#cart").onclick = e => {
+  const q = e.target.closest("[data-cq]");
+  if (q){ const it = validCart()[+q.dataset.cq]; it.qty += +q.dataset.d; if (it.qty < 1) cart.splice(cart.indexOf(it),1); saveCart(); renderCart(); return; }
+  const d = e.target.closest("[data-del]");
+  if (d){ cart.splice(cart.indexOf(validCart()[+d.dataset.del]),1); saveCart(); renderCart(); return; }
+  const dl = e.target.closest("[data-dl]");
+  if (dl){ form.delivery = dl.dataset.dl; store.set("form", form); renderCart(); updateBadge(); return; }
+  if (e.target.id === "toCheckout"){ step = "form"; renderCart(); return; }
+  if (e.target.id === "backCart"){ step = "cart"; renderCart(); return; }
+  if (e.target.id === "sendWa") sendOrder();
+};
+$("#cartBtn").onclick = () => { step = "cart"; renderCart(); show("#cart"); };
+
+function sendOrder(){
+  if (!form.name.trim()) return toast("Укажите имя");
+  if (form.phone.replace(/\D/g,"").length < 10) return toast("Укажите телефон");
+  if (form.delivery === "del" && !form.address.trim()) return toast("Укажите адрес");
+  const t = totals(), no = Date.now().toString().slice(-6);
+  const lines = validCart().map((i, n) => { const p = findP(i.id);
+    return `${n+1}. ${p.name}${i.opt ? " (" + i.opt + ")" : ""} × ${i.qty} = ${money(p.price*i.qty)}`; });
+  const text = [
+    `🛍️ Заказ №${no} — ${SHOP.name}`, "", ...lines, "",
+    `Товары: ${money(t.items)}`,
+    `Доставка: ${t.deliv ? money(t.deliv) : "бесплатно"}`,
+    `ИТОГО: ${money(t.all)}`, "",
+    `👤 ${form.name.trim()}`, `📞 ${form.phone.trim()}`,
+    form.delivery === "del" ? `🚚 Доставка: ${form.address.trim()}` : "🏬 Самовывоз",
+    form.comment.trim() ? `💬 ${form.comment.trim()}` : "",
+    "", "Оплата: Kaspi перевод"
+  ].filter((l, i, a) => l !== "" || a[i-1] !== "").join("\n");
+  window.open(`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
+  cart = []; saveCart(); step = "cart"; close();
+  toast("Заказ отправлен. Ждите ответа продавца ✓");
+}
+
+/* Открытие/закрытие окон */
+function show(sel){ document.querySelectorAll(".sheet.on").forEach(s => s.classList.remove("on")); $(sel).classList.add("on"); $("#back").classList.add("on"); document.body.style.overflow = "hidden"; }
+function close(){ document.querySelectorAll(".sheet.on").forEach(s => s.classList.remove("on")); $("#back").classList.remove("on"); document.body.style.overflow = ""; }
+$("#back").onclick = close;
+document.addEventListener("click", e => { if (e.target.closest("[data-close]")) close(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+
+let tt; function toast(m){ const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 2200); }
+
+renderCats(); renderGrid(); updateBadge();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
