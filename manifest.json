@@ -1,6 +1,6 @@
 {
-  "name": "Мой магазин",
-  "short_name": "Магазин",
+  "name": "Интеллигент бала",
+  "short_name": "Интеллигент",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

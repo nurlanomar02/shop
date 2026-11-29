@@ -1,5 +1,5 @@
 // При каждом обновлении сайта увеличивайте номер версии
-const CACHE = "shop-v2";
+const CACHE = "shop-v3";
 const FILES = ["./", "index.html", "products.js", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
