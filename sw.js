@@ -1,6 +1,6 @@
 // При каждом обновлении сайта увеличивайте номер версии
-const CACHE = "shop-v3";
-const FILES = ["./", "index.html", "products.js", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png"];
+const CACHE = "shop-v4";
+const FILES = ["./", "index.html", "products.js", "install.js", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

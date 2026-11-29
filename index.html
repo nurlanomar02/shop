@@ -388,6 +388,9 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 let tt; function toast(m){ const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 2200); }
 
 renderCats(); renderGrid(); updateBadge();
+</script>
+<script src="install.js"></script>
+<script>
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
